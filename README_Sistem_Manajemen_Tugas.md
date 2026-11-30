@@ -2,156 +2,96 @@
 
 # 📚 Sistem Manajemen Tugas
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=38BDF8&center=true&vCenter=true&width=650&lines=Atur+tugas%2C+atur+prioritas.;Pantau+deadline%2C+selesaikan+target.;Satu+langkah+kecil+menuju+lebih+produktif." alt="Typing animation" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=38BDF8&center=true&vCenter=true&width=650&lines=Atur+tugas%2C+atur+prioritas.;Pantau+deadline%2C+selesaikan+target.;Dari+browser+atau+terminal." alt="Animasi teks tentang pengelolaan tugas" />
 
-**Aplikasi manajemen tugas sederhana berbasis Python dan Object-Oriented Programming.**
-
-<br/>
+**Catat tugas, pantau tenggat, dan ikuti progres pengerjaan.**
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Paradigm](https://img.shields.io/badge/Paradigm-OOP-7C3AED?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Project%20Akademik-22C55E?style=for-the-badge)
+![Flask](https://img.shields.io/badge/Flask-Web-000000?style=for-the-badge&logo=flask&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![OOP](https://img.shields.io/badge/Paradigm-OOP-7C3AED?style=for-the-badge)
 
 </div>
 
 ---
 
-## ✨ Tentang Proyek
+Proyek ini memiliki aplikasi manajemen tugas berbasis web dengan Flask dan versi terminal berbasis Python. Aplikasi web berada di direktori utama; versi terminal berada di `kode-projek-terminal/`.
 
-**Sistem Manajemen Tugas** adalah aplikasi berbasis terminal/CLI yang dibuat untuk membantu pengguna mencatat dan mengelola tugas. Pengguna dapat menambahkan tugas, menentukan tenggat dan prioritas, memperbarui progres, serta mencari tugas berdasarkan kata kunci.
+## ✨ Fitur aplikasi web
 
-Proyek ini dikembangkan menggunakan Python dengan pendekatan **Object-Oriented Programming (OOP)**. Struktur program dipisahkan menjadi modul pengelolaan data pengguna dan modul utama untuk interaksi dengan pengguna.
+| | Fitur | Yang bisa dilakukan |
+|---|---|---|
+| ➕ | Tambah tugas | Isi judul, deskripsi, deadline opsional, dan prioritas rendah, sedang, atau tinggi. |
+| 📊 | Ringkasan | Lihat jumlah tugas menurut status dan jumlah tugas terlambat. |
+| 📋 | Daftar tugas | Lihat tugas menurut urutan deadline; tugas tanpa deadline tampil terakhir. |
+| 🔎 | Cari dan filter | Cari judul atau deskripsi, lalu gabungkan dengan filter status, prioritas rendah atau tinggi, atau tugas terlambat. |
+| ✏️ | Edit tugas | Ubah judul, deskripsi, deadline, prioritas, dan status. |
+| 🗑️ | Hapus tugas | Hapus tugas setelah konfirmasi di browser. |
+| ⏰ | Pantau deadline | Lihat penanda deadline hari ini, besok, atau yang sudah lewat. |
 
-## 🚀 Fitur
+Status tugas adalah `belum dikerjakan`, `sedang dikerjakan`, atau `selesai`. Tugas dianggap terlambat jika deadline sudah lewat dan statusnya belum `selesai`.
 
-| Fitur | Deskripsi |
-|---|---|
-| ➕ Tambah tugas | Menambahkan judul, deskripsi, tenggat, dan prioritas tugas. |
-| 📋 Lihat tugas | Menampilkan seluruh tugas yang tersimpan. |
-| ✏️ Ubah tugas | Memperbarui informasi tugas yang sudah dibuat. |
-| 🔄 Ubah status | Mengatur status menjadi belum dikerjakan, sedang dikerjakan, atau selesai. |
-| ✅ Tandai selesai | Mengubah status tugas menjadi selesai secara langsung. |
-| 🗑️ Hapus tugas | Menghapus tugas berdasarkan ID setelah konfirmasi. |
-| 🔎 Cari tugas | Mencari tugas berdasarkan kata kunci pada judul atau deskripsi. |
-| 🧩 Filter tugas | Menyaring tugas berdasarkan status atau prioritas. |
-| ⏰ Cek keterlambatan | Menampilkan tugas yang tenggatnya sudah lewat dan belum selesai. |
+## 🚀 Menjalankan aplikasi web
 
-## 🛠️ Teknologi
+Pastikan Python dan `pip` tersedia. Dari direktori utama proyek, buat lingkungan virtual:
 
-- **Python 3** — bahasa pemrograman utama.
-- **OOP (Object-Oriented Programming)** — pengorganisasian program menggunakan class, object, atribut, dan method.
-- **Python Standard Library**
-  - `datetime` untuk validasi tanggal dan pemeriksaan tenggat.
+```bash
+python -m venv .venv
+```
 
-Tidak memerlukan instalasi library eksternal.
+Aktifkan lingkungan virtual di Windows PowerShell:
 
-## 📁 Struktur Proyek
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Di macOS atau Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Pasang dependensi dan jalankan aplikasi:
+
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Buka `http://127.0.0.1:5000/` di browser. Di Windows, `py` dapat digunakan sebagai pengganti `python` jika diperlukan.
+
+Aplikasi web menggunakan Flask, Flask-SQLAlchemy, dan SQLite. Tabel dibuat saat `app.py` dijalankan. Konfigurasi saat ini menyimpan data di `instance/tugas.db`, sehingga tugas tetap ada setelah aplikasi dihentikan. Direktori `instance/` diabaikan oleh Git.
+
+`app.py` menetapkan `SECRET_KEY` dan alamat database secara langsung serta menjalankan server Flask dalam mode debug. Konfigurasi ini ditujukan untuk pengembangan lokal.
+
+## 💻 Menjalankan versi terminal
+
+Versi terminal tidak memerlukan paket di `requirements.txt`. Jalankan dari direktori utama proyek:
+
+```bash
+python kode-projek-terminal/main.py
+```
+
+Program meminta nama pengguna, lalu menyediakan menu untuk menambah, melihat, mengubah, menghapus, mencari, dan memfilter tugas; mengubah status; menandai tugas selesai; serta memeriksa tugas terlambat. Tenggat wajib diisi dengan format `YYYY-MM-DD`. Data versi terminal hanya tersimpan selama program berjalan dan tidak terhubung ke database aplikasi web.
+
+## 📁 Struktur proyek
 
 ```text
-PROYEK AKHIR PBO/
-│
-├── main.py       # Menu utama dan interaksi melalui terminal
-├── pengguna.py   # Class Pengguna dan pengelolaan data tugas
-└── README.md     # Dokumentasi proyek
+app.py                           Rute dan logika aplikasi web
+database.py                      Inisialisasi Flask-SQLAlchemy
+model.py                         Model database Tugas
+templates/index.html             Dashboard dan formulir tambah tugas
+templates/edit.html              Formulir edit tugas
+static/css/style.css             Tampilan aplikasi web
+static/js/script.js              Konfirmasi penghapusan tugas
+kode-projek-terminal/main.py     Menu dan interaksi versi terminal
+kode-projek-terminal/pengguna.py  Logika tugas versi terminal
+requirements.txt                 Dependensi aplikasi web
+requirements-dev.txt             Dependensi pengembangan, termasuk pytest
+configure.py                     Skrip terpisah untuk membuat .env
 ```
 
-### Peran setiap file
-
-- **`pengguna.py`**  
-  Berisi class `Pengguna`, atribut untuk menyimpan identitas dan daftar tugas, validasi data, serta method untuk menambah, menampilkan, mengubah, menghapus, mencari, dan memfilter tugas.
-
-- **`main.py`**  
-  Menangani input dan output, menampilkan menu, serta memanggil method dari object `Pengguna`.
-
-## ⚙️ Cara Menjalankan
-
-### 1. Pastikan Python sudah terpasang
-
-Periksa melalui terminal:
-
-```bash
-python --version
-```
-
-Jika perintah tersebut tidak dikenali di Windows, coba:
-
-```bash
-py --version
-```
-
-### 2. Clone repository
-
-```bash
-git clone URL_REPOSITORY_KAMU
-```
-
-Ganti `URL_REPOSITORY_KAMU` dengan URL repository GitHub proyek ini.
-
-### 3. Masuk ke folder proyek
-
-```bash
-cd "PROYEK AKHIR PBO"
-```
-
-### 4. Jalankan program
-
-```bash
-python main.py
-```
-
-Atau di Windows:
-
-```bash
-py main.py
-```
-
-## 🖥️ Gambaran Menu
-
-Saat program dijalankan, pengguna akan diminta memasukkan nama. Setelah itu, menu utama menyediakan pilihan berikut:
-
-```text
-=== SISTEM MANAJEMEN TUGAS ===
-Pengguna: Nama Pengguna (ID 1)
-
-1. Tambah tugas
-2. Lihat semua tugas
-3. Ubah tugas
-4. Ubah status tugas
-5. Tandai tugas selesai
-6. Hapus tugas
-7. Cari tugas
-8. Filter tugas
-9. Cek tugas terlambat
-0. Keluar
-```
-
-**Format tenggat:** `YYYY-MM-DD`  
-Contoh: `2026-12-31`
-
-**Pilihan prioritas:** rendah, sedang, tinggi.
-
-**Pilihan status:** belum dikerjakan, sedang dikerjakan, selesai.
-
-## 🧠 Konsep OOP yang Digunakan
-
-| Konsep | Penerapan dalam proyek |
-|---|---|
-| Class | Class `Pengguna` menjadi cetak biru object pengguna. |
-| Object | Object `pengguna` dibuat di dalam fungsi `main()`. |
-| Encapsulation | Atribut seperti `__nama` dan `__daftar_tugas` dibuat private. |
-| Constructor | `__init__()` menginisialisasi data awal object. |
-| Method | Method mengelola operasi tugas, misalnya `tambah_tugas()` dan `hapus_tugas()`. |
-| Property | `@property` dan setter digunakan untuk mengakses serta memvalidasi atribut tertentu. |
-
-## 📌 Catatan Pengembangan
-
-Versi saat ini menyimpan daftar tugas **di dalam memori program**. Artinya, data tugas belum disimpan secara permanen ke file atau database. Ketika program ditutup, data yang dibuat selama sesi tersebut akan hilang.
-
-Aplikasi ini masih berbasis terminal (CLI), belum menggunakan GUI atau integrasi database.
-
-## 🎯 Tujuan Proyek
-
-Proyek ini dibuat sebagai bagian dari pembelajaran mata kuliah **Pemrograman Berbasis Objek (PBO)**, dengan fokus pada penerapan konsep dasar OOP melalui studi kasus pengelolaan tugas.
+`configure.py` menghasilkan `.env`, tetapi `app.py` saat ini tidak membaca pengaturan dari berkas itu. `forms.py` tersedia, tetapi masih kosong dan belum digunakan oleh aplikasi.
 
 ---
 
