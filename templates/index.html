@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Manajemen Tugas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div>
+                <h1>Manajemen Tugas</h1>
+                <p>Kelola tugas kuliah dan pantau progres pengerjaanmu.</p>
+            </div>
+        </header>
+
+
+        <!-- NOTIFIKASI -->
+        {% with pesan = get_flashed_messages(with_categories=true) %}
+            {% if pesan %}
+                {% for kategori, isi in pesan %}
+                    <p class="alert {{ kategori }}">{{ isi }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- RINGKASAN TUGAS -->
+        <section class="dashboard">
+            <h2>Ringkasan Tugas</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Tugas</p>
+                    <h3>{{ total_tugas }}</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Belum Dikerjakan</p>
+                    <h3>{{ tugas_belum_selesai }}</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Sedang Dikerjakan</p>
+                    <h3>{{ tugas_sedang_dikerjakan }}</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Selesai</p>
+                    <h3>{{ tugas_selesai }}</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Terlambat</p>
+                    <h3>{{ tugas_terlambat }}</h3>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- TAMBAH TUGAS -->
+        <section class="section">
+            <h2>Tambah Tugas</h2>
+
+            <form action="/" method="POST">
+
+                <label>Judul Tugas</label>
+                <input
+                    type="text"
+                    name="judul"
+                    placeholder="Masukkan judul tugas..."
+                    required
+                >
+
+                <label>Deskripsi</label>
+                <textarea
+                    name="deskripsi"
+                    placeholder="Tuliskan deskripsi tugas..."
+                ></textarea>
+
+                <label>Deadline</label>
+                <input type="date" name="deadline">
+
+                <label>Prioritas</label>
+                <select name="prioritas">
+                    <option value="rendah">Rendah</option>
+                    <option value="sedang" selected>Sedang</option>
+                    <option value="tinggi">Tinggi</option>
+                </select>
+
+                <button type="submit">Tambah Tugas</button>
+
+            </form>
+        </section>
+
+
+        <!-- DAFTAR TUGAS -->
+        <section class="section">
+
+            <!-- PENCARIAN TUGAS -->
+            <form action="/" method="GET">
+
+                <label>Cari Tugas</label>
+
+                <input
+                    type="text"
+                    name="cari"
+                    placeholder="Cari judul atau deskripsi..."
+                    value="{{ cari }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="filter_tugas"
+                    value="{{ filter_tugas }}"
+                >
+
+                <button type="submit">Cari Tugas</button>
+
+            </form>
+
+
+            <hr>
+
+
+            <!-- JUDUL DAN TOMBOL FILTER -->
+            <div class="task-section-header">
+                <h2>Daftar Tugas</h2>
+
+                <button
+                    type="button"
+                    class="filter-button"
+                    onclick="document.getElementById('filter-panel').classList.toggle('show')"
+                >
+                    <span>Filter</span>
+                    <span>☰</span>
+                </button>
+            </div>
+
+
+            <!-- PANEL FILTER -->
+            <div id="filter-panel" class="filter-panel">
+
+                <form action="/" method="GET">
+
+                    <label>Filter Tugas</label>
+
+                    <select name="filter_tugas">
+
+                        <option value="" {% if filter_tugas == "" %}selected{% endif %}>
+                            Semua Tugas
+                        </option>
+
+                        <option value="belum_dikerjakan" {% if filter_tugas == "belum_dikerjakan" %}selected{% endif %}>
+                            Belum Dikerjakan
+                        </option>
+
+                        <option value="sedang_dikerjakan" {% if filter_tugas == "sedang_dikerjakan" %}selected{% endif %}>
+                            Sedang Dikerjakan
+                        </option>
+
+                        <option value="selesai" {% if filter_tugas == "selesai" %}selected{% endif %}>
+                            Selesai
+                        </option>
+
+                        <option value="prioritas_rendah" {% if filter_tugas == "prioritas_rendah" %}selected{% endif %}>
+                            Prioritas Rendah
+                        </option>
+
+                        <option value="prioritas_tinggi" {% if filter_tugas == "prioritas_tinggi" %}selected{% endif %}>
+                            Prioritas Tinggi
+                        </option>
+
+                        <option value="terlambat" {% if filter_tugas == "terlambat" %}selected{% endif %}>
+                            Tugas Terlambat
+                        </option>
+
+                    </select>
+
+                    <input
+                        type="hidden"
+                        name="cari"
+                        value="{{ cari }}"
+                    >
+
+                    <div class="form-actions">
+                        <button type="submit">Terapkan</button>
+                        <a href="/" class="reset-link">Reset Filter</a>
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- ISI DAFTAR TUGAS -->
+            {% if daftar_tugas %}
+
+                <div class="task-list">
+
+                    {% for tugas in daftar_tugas %}
+
+                        <div class="task-card">
+
+                            <div class="task-header">
+                                <h3>{{ tugas.judul }}</h3>
+
+                                <span class="priority {{ tugas.prioritas }}">
+                                    {{ tugas.prioritas }}
+                                </span>
+                            </div>
+
+
+                            <!-- DESKRIPSI -->
+                            <p class="description">
+                                {{ tugas.deskripsi or "Tidak ada deskripsi" }}
+                            </p>
+
+
+                            <!-- INFORMASI DEADLINE -->
+                            <p>
+                                Deadline:
+
+                                {% if tugas.deadline %}
+                                    {{ tugas.deadline.strftime('%d-%m-%Y') }}
+                                {% else %}
+                                    Belum ditentukan
+                                {% endif %}
+                            </p>
+
+
+                            <!-- INDIKATOR SISA WAKTU -->
+                            {% if tugas.deadline and tugas.status != "selesai" %}
+
+                                {% set sisa_hari = (tugas.deadline - tanggal_hari_ini).days %}
+
+                                {% if sisa_hari < 0 %}
+
+                                    <span class="deadline-badge terlambat">
+                                        Terlambat {{ sisa_hari | abs }} hari
+                                    </span>
+
+                                {% elif sisa_hari == 0 %}
+
+                                    <span class="deadline-badge hari-ini">
+                                        Deadline hari ini
+                                    </span>
+
+                                {% elif sisa_hari == 1 %}
+
+                                    <span class="deadline-badge besok">
+                                        Deadline besok
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="deadline-badge aman">
+                                        Deadline {{ sisa_hari }} hari lagi
+                                    </span>
+
+                                {% endif %}
+
+                            {% endif %}
+
+
+                            <!-- STATUS -->
+                            <p>Status: {{ tugas.status }}</p>
+
+
+                            <!-- TOMBOL AKSI -->
+                            <div class="task-actions">
+
+                                <a href="/edit/{{ tugas.id }}">
+                                    Edit Tugas
+                                </a>
+
+                                <form action="/hapus/{{ tugas.id }}" method="POST">
+                                    <button type="submit" class="delete-button">
+                                        Hapus
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    Tidak ada tugas yang ditemukan.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

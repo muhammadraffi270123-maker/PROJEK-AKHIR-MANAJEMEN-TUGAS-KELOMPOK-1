@@ -1,0 +1,408 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #f4f6fb;
+    color: #263247;
+    line-height: 1.6;
+    padding: 35px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+/* HEADER */
+.header {
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    color: #243b64;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.header p {
+    color: #718096;
+    margin-top: 5px;
+}
+
+
+/* JUDUL */
+h2 {
+    color: #243b64;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+
+/* DASHBOARD */
+.dashboard {
+    margin-bottom: 30px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card p {
+    color: #718096;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-card h3 {
+    color: #243b64;
+    font-size: 28px;
+    margin-top: 8px;
+}
+
+
+/* SECTION */
+.section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+
+/* FORM */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d7deea;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    background-color: white;
+    color: #263247;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #4169e1;
+    box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.12);
+}
+
+
+/* BUTTON */
+button {
+    background-color: #4169e1;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #3154bd;
+}
+
+
+/* FORM ACTION */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+a {
+    color: #4169e1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.reset-link {
+    font-size: 14px;
+}
+
+
+/* PEMISAH */
+hr {
+    border: none;
+    border-top: 1px solid #e1e6ef;
+    margin: 22px 0;
+}
+
+
+/* HEADER DAFTAR TUGAS */
+.task-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.task-section-header h2 {
+    margin-bottom: 0;
+}
+
+
+/* TOMBOL FILTER */
+.filter-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+
+/* PANEL FILTER */
+.filter-panel {
+    display: none;
+    background-color: #f8faff;
+    border: 1px solid #e1e6ef;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.filter-panel.show {
+    display: block;
+}
+
+
+/* DAFTAR TUGAS */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.task-card {
+    border: 1px solid #e1e6ef;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.task-header h3 {
+    color: #243b64;
+    font-size: 18px;
+}
+
+.description {
+    color: #718096;
+    margin-bottom: 12px;
+}
+
+.task-card > p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+
+/* PRIORITAS */
+.priority {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.priority.rendah {
+    background-color: #e0f5e9;
+    color: #207044;
+}
+
+.priority.sedang {
+    background-color: #fff3d6;
+    color: #946200;
+}
+
+.priority.tinggi {
+    background-color: #fde2e2;
+    color: #a32020;
+}
+
+
+/* INDIKATOR DEADLINE */
+.deadline-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* DEADLINE MASIH AMAN */
+.deadline-badge.aman {
+    background-color: #e0f5e9;
+    color: #207044;
+}
+
+/* DEADLINE BESOK */
+.deadline-badge.besok {
+    background-color: #fff3d6;
+    color: #946200;
+}
+
+/* DEADLINE HARI INI */
+.deadline-badge.hari-ini {
+    background-color: #ffe5cc;
+    color: #a64b00;
+}
+
+/* TUGAS TERLAMBAT */
+.deadline-badge.terlambat {
+    background-color: #fde2e2;
+    color: #a32020;
+}
+
+
+/* AKSI TUGAS */
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.task-actions form {
+    display: inline;
+}
+
+.delete-button {
+    background-color: #dc3545;
+    padding: 8px 14px;
+}
+
+.delete-button:hover {
+    background-color: #b52a37;
+}
+
+
+/* ALERT */
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.alert.success {
+    background-color: #d9f5e3;
+    color: #176b3a;
+}
+
+.alert.error {
+    background-color: #fde2e2;
+    color: #a32020;
+}
+
+
+/* EMPTY MESSAGE */
+.empty-message {
+    color: #718096;
+    padding: 15px 0;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 23px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .task-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .task-section-header h2 {
+        font-size: 18px;
+    }
+
+}

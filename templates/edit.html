@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Tugas - Manajemen Tugas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <section class="section">
+            <h1>Edit Tugas</h1>
+            <p>Perbarui informasi dan progres tugasmu.</p>
+
+            {% with pesan = get_flashed_messages(with_categories=true) %}
+                {% if pesan %}
+                    {% for kategori, isi in pesan %}
+                        <p class="alert {{ kategori }}">{{ isi }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="/edit/{{ tugas.id }}" method="POST">
+
+                <label>Judul Tugas</label>
+                <input
+                    type="text"
+                    name="judul"
+                    value="{{ tugas.judul }}"
+                    required
+                >
+
+                <label>Deskripsi</label>
+                <textarea name="deskripsi">{{ tugas.deskripsi or "" }}</textarea>
+
+                <label>Deadline</label>
+                <input
+                    type="date"
+                    name="deadline"
+                    value="{{ tugas.deadline.strftime('%Y-%m-%d') if tugas.deadline else '' }}"
+                >
+
+                <label>Prioritas</label>
+                <select name="prioritas">
+                    <option value="rendah" {% if tugas.prioritas == "rendah" %}selected{% endif %}>Rendah</option>
+                    <option value="sedang" {% if tugas.prioritas == "sedang" %}selected{% endif %}>Sedang</option>
+                    <option value="tinggi" {% if tugas.prioritas == "tinggi" %}selected{% endif %}>Tinggi</option>
+                </select>
+
+                <label>Status</label>
+                <select name="status">
+                    <option value="belum dikerjakan" {% if tugas.status == "belum dikerjakan" %}selected{% endif %}>
+                        Belum Dikerjakan
+                    </option>
+                    <option value="sedang dikerjakan" {% if tugas.status == "sedang dikerjakan" %}selected{% endif %}>
+                        Sedang Dikerjakan
+                    </option>
+                    <option value="selesai" {% if tugas.status == "selesai" %}selected{% endif %}>
+                        Selesai
+                    </option>
+                </select>
+
+                <div class="form-actions">
+                    <button type="submit">Simpan Perubahan</button>
+                    <a href="/" class="reset-link">Kembali ke Dashboard</a>
+                </div>
+
+            </form>
+        </section>
+
+    </div>
+
+</body>
+</html>
