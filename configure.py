@@ -29,7 +29,7 @@ content = (
     f"SECRET_KEY={secrets.token_hex(32)}\n"
     f"ADMIN_USERNAME={username}\n"
     f"ADMIN_PASSWORD_HASH='{generate_password_hash(password)}'\n"
-    "DATABASE_URL=sqlite:///minipustaka.db\n"
+    "DATABASE_URL=sqlite:///tugas.db\n"
     "MYSQL_SSL=0\n"
     "MYSQL_SSL_CA=\n"
 )
