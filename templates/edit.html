@@ -14,6 +14,18 @@
 </head>
 <body>
 
+    <nav>
+        <a href="{{ url_for('landing') }}">Beranda</a>
+        <a href="{{ url_for('beranda') }}">Kelola Tugas</a>
+        <a href="{{ url_for('daftar_tugas_halaman') }}">Daftar Tugas</a>
+        {% if session.get('authenticated') %}
+            <form class="nav-logout" action="{{ url_for('logout') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Keluar</button>
+            </form>
+        {% endif %}
+    </nav>
+
     <div class="container">
 
         <section class="section">
@@ -29,11 +41,13 @@
             {% endwith %}
 
             <form action="/edit/{{ tugas.id }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                 <label>Judul Tugas</label>
                 <input
                     type="text"
                     name="judul"
+                    maxlength="100"
                     value="{{ tugas.judul }}"
                     required
                 >
@@ -70,7 +84,7 @@
 
                 <div class="form-actions">
                     <button type="submit">Simpan Perubahan</button>
-                    <a href="/" class="reset-link">Kembali ke Dashboard</a>
+                    <a href="{{ url_for('beranda') }}" class="reset-link">Kembali ke Dashboard</a>
                 </div>
 
             </form>
