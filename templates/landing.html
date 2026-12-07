@@ -3,57 +3,67 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Catat tugas kuliah, tentukan prioritas, dan pantau deadline dalam satu tempat.">
     <title>Beranda - Manajemen Tugas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="landing-page{% if not session.get('authenticated') %} landing-logged-out{% endif %}">
 
-    <nav>
-    <a href="/">Beranda</a>
-    <a href="/tugas">Kelola Tugas</a>
-    <a href="/daftar-tugas">Daftar Tugas</a>
-    {% if session.get('authenticated') %}
-        <form class="nav-logout" action="/logout" method="POST">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button type="submit">Keluar</button>
-        </form>
-    {% else %}
-        <a href="/login">Login</a>
-    {% endif %}
+    <nav aria-label="Navigasi utama">
+        <a href="/" class="active" aria-current="page">Beranda</a>
+        <a href="/tugas">Kelola Tugas</a>
+        <a href="/daftar-tugas">Daftar Tugas</a>
+        {% if session.get('authenticated') %}
+            <form class="nav-logout" action="/logout" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Keluar</button>
+            </form>
+        {% else %}
+            <a href="/login" class="nav-login-link">Login</a>
+        {% endif %}
     </nav>
 
     <main class="container landing-content">
-        <div class="landing-main">
+        <header class="landing-main">
             <p class="landing-eyebrow">Ruang untuk tugas kuliahmu</p>
             <h1>Manajemen Tugas</h1>
-            <p>Catat tugas, tentukan prioritas, dan pantau deadline dalam satu tempat.</p>
-            <a class="landing-cta" href="/tugas">Mulai Kelola Tugas</a>
-        </div>
+            <p class="landing-lead">Catat tugas, tentukan prioritas, dan pantau deadline dalam satu tempat.</p>
+            <div class="landing-actions">
+                <a class="landing-cta" href="/tugas">
+                    <span>Mulai Kelola Tugas</span>
+                    <span class="landing-cta-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                {% if session.get('authenticated') %}
+                    <a class="landing-secondary-link" href="/daftar-tugas">Lihat Semua Tugas</a>
+                {% endif %}
+            </div>
+        </header>
+
         <div class="landing-bottom">
             {% if session.get('authenticated') %}
-            <section class="landing-summary">
+            <section class="landing-summary" aria-label="Ringkasan tugas aktif">
                 <div class="landing-summary-count">
-                    <p>Tugas tersimpan</p>
+                    <p class="summary-label">Tugas tersimpan</p>
                     <strong>{{ jumlah_tugas }}</strong>
                 </div>
                 <div class="landing-summary-nearest">
-                    <p>Deadline terdekat</p>
+                    <p class="summary-label">Deadline terdekat</p>
                     {% if tugas_terdekat %}
                         <h2>{{ tugas_terdekat.judul }}</h2>
-                        <p>
-                            {{ tugas_terdekat.deadline.strftime('%d-%m-%Y') }}
+                        <p class="summary-deadline-meta">
+                            <span>{{ tugas_terdekat.deadline.strftime('%d-%m-%Y') }}</span>
                             {% set sisa_hari = (tugas_terdekat.deadline - tanggal_hari_ini).days %}
                             {% if sisa_hari < 0 %}
-                                · Terlambat {{ sisa_hari | abs }} hari
+                                <span class="deadline-badge terlambat">Terlambat {{ sisa_hari | abs }} hari</span>
                             {% elif sisa_hari == 0 %}
-                                · Hari ini
+                                <span class="deadline-badge hari-ini">Hari ini</span>
                             {% elif sisa_hari == 1 %}
-                                · Besok
+                                <span class="deadline-badge besok">Besok</span>
                             {% else %}
-                                · {{ sisa_hari }} hari lagi
+                                <span class="deadline-badge aman">{{ sisa_hari }} hari lagi</span>
                             {% endif %}
                         </p>
                     {% else %}
@@ -63,12 +73,22 @@
                 </div>
             </section>
             {% endif %}
+
             <aside class="quote-panel" aria-label="Kutipan ilmuwan">
-                <blockquote id="scientist-quote"></blockquote>
-                <p class="quote-author" id="scientist-author"></p>
+                <div class="quote-panel-header">
+                    <span class="quote-label">Kutipan Ilmuwan</span>
+                    <button type="button" class="quote-refresh" id="next-quote-btn" aria-label="Tampilkan kutipan lainnya">
+                        Ganti kutipan
+                    </button>
+                </div>
+                <blockquote id="scientist-quote">
+                    &ldquo;Kita hanya dapat melihat jarak pendek ke depan, tetapi di sana sudah banyak hal yang perlu dikerjakan.&rdquo;
+                </blockquote>
+                <p class="quote-author" id="scientist-author">&mdash; Alan Turing &middot; Ilmu Komputer</p>
             </aside>
         </div>
     </main>
+
     <script src="{{ url_for('static', filename='js/quotes.js') }}" defer></script>
 </body>
 </html>
