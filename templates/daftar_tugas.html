@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daftar Tugas - Manajemen Tugas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Beranda</a>
+        <a href="/tugas">Kelola Tugas</a>
+        <a href="/daftar-tugas">Daftar Tugas</a>
+        {% if session.get('authenticated') %}
+            <form class="nav-logout" action="/logout" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Keluar</button>
+            </form>
+        {% endif %}
+    </nav>
+
+    <main class="container">
+        <header class="header">
+            <h1>Daftar Tugas</h1>
+            <p>Lihat dan cari tugas yang sudah tersimpan.</p>
+        </header>
+
+        <section class="section">
+            <form action="/daftar-tugas" method="GET">
+                <label for="cari">Cari tugas</label>
+                <input id="cari" name="cari" value="{{ cari }}" placeholder="Cari judul atau deskripsi...">
+                <label for="filter_tugas">Filter tugas</label>
+                <select id="filter_tugas" name="filter_tugas">
+                    <option value="" {% if filter_tugas == "" %}selected{% endif %}>Semua tugas</option>
+                    <option value="belum_dikerjakan" {% if filter_tugas == "belum_dikerjakan" %}selected{% endif %}>Belum dikerjakan</option>
+                    <option value="sedang_dikerjakan" {% if filter_tugas == "sedang_dikerjakan" %}selected{% endif %}>Sedang dikerjakan</option>
+                    <option value="selesai" {% if filter_tugas == "selesai" %}selected{% endif %}>Selesai</option>
+                    <option value="prioritas_rendah" {% if filter_tugas == "prioritas_rendah" %}selected{% endif %}>Prioritas rendah</option>
+                    <option value="prioritas_tinggi" {% if filter_tugas == "prioritas_tinggi" %}selected{% endif %}>Prioritas tinggi</option>
+                    <option value="terlambat" {% if filter_tugas == "terlambat" %}selected{% endif %}>Terlambat</option>
+                </select>
+                <button type="submit">Terapkan</button>
+                <a class="reset-link" href="/daftar-tugas">Reset pencarian</a>
+            </form>
+        </section>
+
+        <section class="section">
+            {% if daftar_tugas %}
+                <div class="task-list">
+                    {% for tugas in daftar_tugas %}
+                        <article class="task-card">
+                            <div class="task-header">
+                                <h2>{{ tugas.judul }}</h2>
+                                <span class="priority {{ tugas.prioritas }}">{{ tugas.prioritas }}</span>
+                            </div>
+                            <p class="description">{{ tugas.deskripsi or "Tidak ada deskripsi" }}</p>
+                            <p>Deadline:
+                                {% if tugas.deadline %}{{ tugas.deadline.strftime('%d-%m-%Y') }}{% else %}Belum ditentukan{% endif %}
+                            </p>
+                            {% if tugas.deadline and tugas.status != "selesai" %}
+                                {% set sisa_hari = (tugas.deadline - tanggal_hari_ini).days %}
+                                {% if sisa_hari < 0 %}
+                                    <span class="deadline-badge terlambat">Terlambat {{ sisa_hari | abs }} hari</span>
+                                {% elif sisa_hari == 0 %}
+                                    <span class="deadline-badge hari-ini">Deadline hari ini</span>
+                                {% elif sisa_hari == 1 %}
+                                    <span class="deadline-badge besok">Deadline besok</span>
+                                {% else %}
+                                    <span class="deadline-badge aman">Deadline {{ sisa_hari }} hari lagi</span>
+                                {% endif %}
+                            {% endif %}
+                            <p>Status: {{ tugas.status }}</p>
+                            <div class="task-actions">
+                                {% include '_aksi_tugas.html' %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-message">Tidak ada tugas yang ditemukan.</p>
+            {% endif %}
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

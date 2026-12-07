@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hapus Tugas - Manajemen Tugas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav><a href="{{ url_for('beranda') }}">Kelola Tugas</a></nav>
+    <main class="container">
+        <section class="section">
+            <h1>Hapus tugas ini?</h1>
+            <p><strong>{{ tugas.judul }}</strong></p>
+            <p>Tugas akan dihapus permanen. Untuk menyelesaikan tugas, gunakan tombol Tandai selesai.</p>
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="form-actions">
+                    <button type="submit">Ya, hapus tugas</button>
+                    <a href="{{ url_for('beranda') }}">Batal</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

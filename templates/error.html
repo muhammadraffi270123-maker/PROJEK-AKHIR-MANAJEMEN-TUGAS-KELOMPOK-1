@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Permintaan Belum Selesai - Manajemen Tugas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="section">
+            <h1>Permintaan belum selesai</h1>
+            <p class="alert error">{{ pesan }}</p>
+            <a href="{{ url_for('beranda') }}">Kembali ke daftar tugas</a>
+        </section>
+    </main>
+</body>
+</html>

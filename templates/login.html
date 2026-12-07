@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - Manajemen Tugas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav><a href="/">Beranda</a></nav>
+
+    <main class="container">
+        <section class="section login-card">
+            <h1>Login</h1>
+            <p>Masuk untuk mengelola tugas.</p>
+
+            {% with pesan = get_flashed_messages(with_categories=true) %}
+                {% for kategori, isi in pesan %}
+                    <p class="alert {{ kategori }}">{{ isi }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <label for="username">Username</label>
+                {{ form.username(id="username", autocomplete="username") }}
+
+                <label for="password">Password</label>
+                {{ form.password(id="password", autocomplete="current-password") }}
+
+                <button type="submit">Masuk</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
